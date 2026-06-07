@@ -1,6 +1,6 @@
 <?php
 require_once 'auth.php';
-require_once __DIR__ . '/../../config.php';
+require_once __DIR__ . '/../config.php';
 
 // Handle Delete
 if (isset($_GET['delete'])) {

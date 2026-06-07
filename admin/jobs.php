@@ -1,6 +1,6 @@
 <?php
 require_once 'auth.php';
-require_once __DIR__ . '/../../config.php';
+require_once __DIR__ . '/../config.php';
 
 // Handle Add / Edit
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
