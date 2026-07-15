@@ -13,7 +13,7 @@ function isActive($pageName, $currentPage) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PSMAR HIV/AIDS Eye Hospital</title>
+    <title>Ramlal Gholcha Eyes Hospital</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -42,7 +42,7 @@ function isActive($pageName, $currentPage) {
             <a href="index.php" class="logo">
                 <img src="https://placehold.co/60x60/1b6dbb/FFF?text=Logo" alt="Logo">
                 <div class="logo-text">
-                    <h1>PSMAR HIV/AIDS Eye Hospital</h1>
+                    <h1>Ramlal Gholcha Eyes Hospital</h1>
                     <p>ASARWA | ODHAV | NARODA</p>
                 </div>
             </a>

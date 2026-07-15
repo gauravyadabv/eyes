@@ -1,6 +1,6 @@
-# PSMAR HIV/AIDS Eye Hospital
+# Ramlal Gholcha Eyes Hospital
 
-A fully responsive, dynamic web application designed for PSMAR HIV/AIDS Eye Hospital. The project provides an interactive user interface for patients to explore hospital facilities, book appointments, read blogs, and apply for careers. It also features a complete custom administrative dashboard to manage content and site settings seamlessly.
+A fully responsive, dynamic web application designed for Ramlal Gholcha Eyes Hospital. The project provides an interactive user interface for patients to explore hospital facilities, book appointments, read blogs, and apply for careers. It also features a complete custom administrative dashboard to manage content and site settings seamlessly.
 
 ## Features
 

@@ -1,57 +1,13 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PSMAR HIV/AIDS Eye Hospital</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-</head>
-<body>
+<?php
+require_once 'includes/header.php';
 
-    <!-- TOPBAR -->
-    <div class="topbar">
-        <div class="container topbar-inner">
-            <div class="social-links">
-                <a href="#"><i class="fab fa-facebook-f"></i></a>
-                <a href="#"><i class="fab fa-twitter"></i></a>
-                <a href="#"><i class="fab fa-instagram"></i></a>
-                <a href="#"><i class="fab fa-youtube"></i></a>
-            </div>
-            <div class="contact-info">
-                <span><i class="fas fa-phone-alt"></i> +91 94273 2225</span>
-                <span><i class="fas fa-envelope"></i> psmareyehospital@gmail.com</span>
-            </div>
-        </div>
-    </div>
+$stats_patients = getSetting($pdo, 'stats_patients', '64,000+');
+$stats_success = getSetting($pdo, 'stats_success', '97%');
+$stats_doctors = getSetting($pdo, 'stats_doctors', '120+');
+$stats_awards = getSetting($pdo, 'stats_awards', '45+');
 
-    <!-- NAVBAR -->
-    <nav class="navbar">
-        <div class="container navbar-inner">
-            <a href="index.html" class="logo">
-                <img src="https://placehold.co/60x60/1b6dbb/FFF?text=Logo" alt="Logo">
-                <div class="logo-text">
-                    <h1>PSMAR HIV/AIDS Eye Hospital</h1>
-                    <p>ASARWA | ODHAV | NARODA</p>
-                </div>
-            </a>
-            <div class="nav-menu">
-                <a href="index.html" class="active">Home</a>
-                <a href="about.html">About Us</a>
-                <a href="services.html">Facilities & Services</a>
-                <a href="blogs.html">Blogs</a>
-                <a href="appointment.html">Book Appointment</a>
-                <a href="career.html">Career</a>
-                <a href="contact.html">Contact Us</a>
-                <a href="#" class="btn-download">Download Report</a>
-            </div>
-            <button class="hamburger" aria-label="Toggle navigation menu">
-                <i class="fas fa-bars"></i>
-            </button>
-        </div>
-    </nav>
-    <div class="nav-overlay" id="navOverlay"></div>
+$blogs = $pdo->query("SELECT * FROM blogs ORDER BY created_at DESC LIMIT 3")->fetchAll(PDO::FETCH_ASSOC);
+?>
 
     <!-- HERO SLIDER -->
     <section class="hero">
@@ -66,10 +22,10 @@
     <section class="welcome-section section-bg-light">
         <div class="container welcome-inner">
             <div class="welcome-content">
-                <h2>Welcome to PSMAR HIV/AIDS Eye Hospital</h2>
-                <p>It is with great pleasure that we introduce you to PSMAR HIV/AIDS Eye Hospital, a dedicated center for comprehensive eye care. Established in 2012, PSMAR HIV/AIDS Eye Hospital is equipped with the latest state-of-the-art technology and a team of highly experienced ophthalmologists.</p>
+                <h2>Welcome to Ramlal Gholcha Eyes Hospital</h2>
+                <p>It is with great pleasure that we introduce you to Ramlal Gholcha Eyes Hospital, a dedicated center for comprehensive eye care. Established in 2012, Ramlal Gholcha Eyes Hospital is equipped with the latest state-of-the-art technology and a team of highly experienced ophthalmologists.</p>
                 <p>We are committed to providing the highest quality of eye care services with compassion and dedication. Your vision is our mission.</p>
-                <a href="about.html" class="read-more">Read More</a>
+                <a href="about.php" class="read-more">Read More</a>
             </div>
             <div class="welcome-image">
                 <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?q=80&w=2053&auto=format&fit=crop" alt="Hospital Building Exterior">
@@ -102,7 +58,7 @@
                             <li><i class="fas fa-check-circle"></i> Advanced Diagnostics</li>
                         </ul>
                         <div class="card-actions">
-                            <a href="appointment.html" class="btn-primary"><i class="far fa-calendar-check"></i> Book Appointment</a>
+                            <a href="appointment.php" class="btn-primary"><i class="far fa-calendar-check"></i> Book Appointment</a>
                         </div>
                     </div>
                 </div>
@@ -137,29 +93,29 @@
                 <div class="stat-box bg-green">
                     <div class="stat-icon"><i class="fas fa-users"></i></div>
                     <div class="stat-info">
-                        <h3>64,000+</h3>
+                        <h3><?php echo htmlspecialchars($stats_patients); ?></h3>
                         <p>Happy Patients</p>
                     </div>
                 </div>
                 <div class="stat-box bg-red">
                     <div class="stat-icon"><i class="fas fa-chart-line"></i></div>
                     <div class="stat-info">
-                        <h3>97%</h3>
+                        <h3><?php echo htmlspecialchars($stats_success); ?></h3>
                         <p>Success Rate</p>
                     </div>
                 </div>
                 <div class="stat-box bg-blue">
                     <div class="stat-icon"><i class="fas fa-user-md"></i></div>
                     <div class="stat-info">
-                        <h3>45+</h3>
+                        <h3><?php echo htmlspecialchars($stats_doctors); ?></h3>
                         <p>Expert Doctors</p>
                     </div>
                 </div>
                 <div class="stat-box bg-purple">
                     <div class="stat-icon"><i class="fas fa-procedures"></i></div>
                     <div class="stat-info">
-                        <h3>1,200+</h3>
-                        <p>Surgeries</p>
+                        <h3><?php echo htmlspecialchars($stats_awards); ?></h3>
+                        <p>Awards</p>
                     </div>
                 </div>
             </div>
@@ -277,7 +233,7 @@
                 </div>
             </div>
             <div class="view-all-center">
-                <a href="services.html" class="view-all-btn">View All</a>
+                <a href="services.php" class="view-all-btn">View All</a>
             </div>
         </div>
     </section>
@@ -324,51 +280,6 @@
         </div>
     </section>
 
-    <!-- VIDEO GALLERY -->
-    <section class="video-section section-bg-light">
-        <div class="container">
-            <div class="section-heading">
-                <h2>Video Gallery</h2>
-                <div class="heading-line"></div>
-                <a href="#" class="view-all-link">View All <i class="fas fa-arrow-right"></i></a>
-            </div>
-            <div class="video-grid">
-                <div class="video-card">
-                    <div class="video-thumb">
-                        <img src="https://images.unsplash.com/photo-1516549655169-df83a0774514?q=80&w=800&auto=format&fit=crop" alt="Video 1">
-                        <div class="play-btn"><i class="fas fa-play"></i></div>
-                        <span class="video-duration">03:45</span>
-                    </div>
-                    <div class="video-title">Laser Cataract Surgery Explained</div>
-                </div>
-                <div class="video-card">
-                    <div class="video-thumb">
-                        <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?q=80&w=800&auto=format&fit=crop" alt="Video 2">
-                        <div class="play-btn"><i class="fas fa-play"></i></div>
-                        <span class="video-duration">02:10</span>
-                    </div>
-                    <div class="video-title">Patient Testimonial - Lasik</div>
-                </div>
-                <div class="video-card">
-                    <div class="video-thumb">
-                        <img src="https://images.unsplash.com/photo-1581594693702-fbdc51b2763b?q=80&w=800&auto=format&fit=crop" alt="Video 3">
-                        <div class="play-btn"><i class="fas fa-play"></i></div>
-                        <span class="video-duration">05:20</span>
-                    </div>
-                    <div class="video-title">Glaucoma Treatment Options</div>
-                </div>
-                <div class="video-card">
-                    <div class="video-thumb">
-                        <img src="https://images.unsplash.com/photo-1576091160550-2173ff9e5eb2?q=80&w=800&auto=format&fit=crop" alt="Video 4">
-                        <div class="play-btn"><i class="fas fa-play"></i></div>
-                        <span class="video-duration">01:50</span>
-                    </div>
-                    <div class="video-title">Our State of the Art Facilities</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
     <!-- BLOG & NEWS -->
     <section class="blog-section">
         <div class="container">
@@ -377,39 +288,23 @@
                 <div class="heading-line"></div>
             </div>
             <div class="blog-grid">
-                <div class="blog-card">
-                    <img src="https://images.unsplash.com/photo-1582719478250-c89402eb156a?q=80&w=800&auto=format&fit=crop" alt="Blog 1">
-                    <div class="blog-content">
-                        <div class="blog-meta">
-                            <span><i class="far fa-calendar-alt"></i> 12 Oct 2023</span>
-                            <span><i class="far fa-user"></i> Admin</span>
+                <?php if(count($blogs) > 0): ?>
+                    <?php foreach($blogs as $blog): ?>
+                    <div class="blog-card">
+                        <img src="<?php echo htmlspecialchars($blog['image']); ?>" alt="Blog">
+                        <div class="blog-content">
+                            <div class="blog-meta">
+                                <span><i class="far fa-calendar-alt"></i> <?php echo htmlspecialchars($blog['date']); ?></span>
+                                <span><i class="far fa-user"></i> <?php echo htmlspecialchars($blog['author']); ?></span>
+                            </div>
+                            <h3><?php echo htmlspecialchars($blog['title']); ?></h3>
+                            <a href="blogs.php" class="read-more-btn">Read More <i class="fas fa-long-arrow-alt-right"></i></a>
                         </div>
-                        <h3>5 Tips to maintain healthy eyes in digital age</h3>
-                        <a href="blogs.html" class="read-more-btn">Read More <i class="fas fa-long-arrow-alt-right"></i></a>
                     </div>
-                </div>
-                <div class="blog-card">
-                    <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?q=80&w=800&auto=format&fit=crop" alt="Blog 2">
-                    <div class="blog-content">
-                        <div class="blog-meta">
-                            <span><i class="far fa-calendar-alt"></i> 05 Nov 2023</span>
-                            <span><i class="far fa-user"></i> Admin</span>
-                        </div>
-                        <h3>Understanding Cataract and its treatment</h3>
-                        <a href="blogs.html" class="read-more-btn">Read More <i class="fas fa-long-arrow-alt-right"></i></a>
-                    </div>
-                </div>
-                <div class="blog-card">
-                    <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?q=80&w=800&auto=format&fit=crop" alt="Blog 3">
-                    <div class="blog-content">
-                        <div class="blog-meta">
-                            <span><i class="far fa-calendar-alt"></i> 20 Dec 2023</span>
-                            <span><i class="far fa-user"></i> Admin</span>
-                        </div>
-                        <h3>Importance of regular eye checkups for kids</h3>
-                        <a href="blogs.html" class="read-more-btn">Read More <i class="fas fa-long-arrow-alt-right"></i></a>
-                    </div>
-                </div>
+                    <?php endforeach; ?>
+                <?php else: ?>
+                    <p style="text-align:center; grid-column: 1 / -1;">No blogs found. Add some from the admin panel!</p>
+                <?php endif; ?>
             </div>
         </div>
     </section>
@@ -473,7 +368,7 @@
                             <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
                         </div>
                     </div>
-                    <p class="review-text">"Very affordable and best quality treatment. I visited for my Lasik surgery and I am very happy with the results. Thank you team PSMAR."</p>
+                    <p class="review-text">"Very affordable and best quality treatment. I visited for my Lasik surgery and I am very happy with the results. Thank you team Ramlal Gholcha."</p>
                     <div class="review-footer">
                         <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg" alt="Google" width="16">
                         <span>Posted on Google</span>
@@ -483,72 +378,4 @@
         </div>
     </section>
 
-    <!-- FOOTER -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-grid">
-                <!-- Column 1 -->
-                <div class="footer-col brand-col">
-                    <img src="https://placehold.co/60x60/1b6dbb/FFF?text=Logo" alt="Logo" class="footer-logo">
-                    <h3>PSMAR HIV/AIDS Eye Hospital</h3>
-                    <p>Providing vision for all with advanced technology and expert care.</p>
-                    <div class="social-icons">
-                        <a href="#"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#"><i class="fab fa-twitter"></i></a>
-                        <a href="#"><i class="fab fa-instagram"></i></a>
-                        <a href="#"><i class="fab fa-youtube"></i></a>
-                    </div>
-                </div>
-                
-                <!-- Column 2 -->
-                <div class="footer-col links-col">
-                    <h4>Quick Links</h4>
-                    <ul>
-                        <li><a href="index.html"><i class="fas fa-angle-right"></i> Home</a></li>
-                        <li><a href="about.html"><i class="fas fa-angle-right"></i> About Us</a></li>
-                        <li><a href="services.html"><i class="fas fa-angle-right"></i> Services</a></li>
-                        <li><a href="blogs.html"><i class="fas fa-angle-right"></i> Blogs</a></li>
-                        <li><a href="career.html"><i class="fas fa-angle-right"></i> Career</a></li>
-                        <li><a href="contact.html"><i class="fas fa-angle-right"></i> Contact Us</a></li>
-                    </ul>
-                </div>
-
-                <!-- Column 3 -->
-                <div class="footer-col contact-col">
-                    <h4>Contact Us</h4>
-                    <ul>
-                        <li>
-                            <i class="fas fa-map-marker-alt"></i>
-                            <div>
-                                <strong>Main Branch</strong>
-                                <p>Opp. Civil Hospital, Asarwa, Ahmedabad - 380016</p>
-                            </div>
-                        </li>
-                        <li>
-                            <i class="fas fa-phone-alt"></i>
-                            <p>+91 94273 2225</p>
-                        </li>
-                        <li>
-                            <i class="fas fa-envelope"></i>
-                            <p>psmareyehospital@gmail.com</p>
-                        </li>
-                    </ul>
-                </div>
-
-                <!-- Column 4 -->
-                <div class="footer-col map-col">
-                    <h4>Location</h4>
-                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3671.309489569202!2d72.60416991496813!3d23.049117684939767!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395e84457e5e04df%3A0xc6cba342e4310d65!2sCivil%20Hospital%20Ahmedabad!5e0!3m2!1sen!2sin!4v1652345678901!5m2!1sen!2sin" allowfullscreen="" loading="lazy"></iframe>
-                </div>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <div class="container">
-                <p>&copy; 2026 PSMAR HIV/AIDS Eye Hospital. All Rights Reserved. Designed by You.</p>
-            </div>
-        </div>
-    </footer>
-
-    <script src="script.js"></script>
-</body>
-</html>
+<?php require_once 'includes/footer.php'; ?>

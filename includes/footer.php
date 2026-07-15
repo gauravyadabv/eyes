@@ -8,7 +8,7 @@
                 <!-- Column 1 -->
                 <div class="footer-col brand-col">
                     <img src="https://placehold.co/60x60/1b6dbb/FFF?text=Logo" alt="Logo" class="footer-logo">
-                    <h3>PSMAR HIV/AIDS Eye Hospital</h3>
+                    <h3>Ramlal Gholcha Eyes Hospital</h3>
                     <p>Providing vision for all with advanced technology and expert care.</p>
                     <div class="social-icons">
                         <a href="#"><i class="fab fa-facebook-f"></i></a>
@@ -62,7 +62,7 @@
         </div>
         <div class="footer-bottom">
             <div class="container">
-                <p>&copy; <?php echo date('Y'); ?> PSMAR HIV/AIDS Eye Hospital. All Rights Reserved. Designed by You.</p>
+                <p>&copy; <?php echo date('Y'); ?> Ramlal Gholcha Eyes Hospital. All Rights Reserved. Designed by You.</p>
             </div>
         </div>
     </footer>
